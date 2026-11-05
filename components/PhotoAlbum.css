@@ -1,0 +1,64 @@
+.photo-album {
+  --paper: #eee4cc;
+  width: min(900px, 94vw);
+  max-height: 95svh;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #f5f0e7;
+  overflow: auto;
+}
+.photo-album[open] { animation: album-appear .55s .42s backwards ease-out }
+.photo-album::backdrop { background: #100d09ce; animation: album-darken .9s both }
+.album-toolbar, .album-controls { display: flex; align-items: center; gap: 12px }
+.album-toolbar { justify-content: space-between }
+.album-toolbar h2 { margin: 0; font: italic 24px Georgia,serif }
+.album-controls { justify-content: space-between }
+.photo-album button, .album-controls span { font: 12px/1.5 monospace }
+.photo-album button { padding: 8px 10px }
+.photo-album button:focus-visible { outline-offset: -3px }
+.album-spread {
+  display: grid; grid-template-columns: 1fr 1fr; position: relative; perspective: 1600px;
+  border: 5px solid #4c3829; border-radius: 8px; background: var(--paper); color: #3b3025;
+  box-shadow: 0 3px #ab9674, 0 6px #4b392d, 0 14px 28px #0007;
+  margin-bottom: 8px;
+}
+.album-print {
+  background: linear-gradient(90deg,#cabc9e,#f4ebd5 9%,#eee4cd);
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+  min-width: 0; padding: clamp(12px,2.5vw,32px);
+}
+.album-print { margin: 0; min-height: min(50svh,420px) }
+.album-spread > .album-print:first-child, .leaf-back .album-print { background: linear-gradient(90deg,#eee4cd,#f4ebd5 90%,#cabc9e) }
+.album-print img, .album-print video, .album-video-space {
+  display: block; width: 100%; height: min(42svh,330px); object-fit: contain;
+  background: #fbf7ed; border: 6px solid #fbf7ed; box-shadow: 0 2px 6px #38271438;
+}
+.album-print figcaption { color: #4b3828; margin-top: 16px; font: italic clamp(15px,2vw,22px)/1.3 Georgia,serif; text-align: center; overflow-wrap: anywhere }
+.album-leaf { position: absolute; inset: 0 0 0 50%; transform-origin: left; transform-style: preserve-3d; pointer-events: none }
+.leaf-photo, .leaf-back { position: absolute; inset: 0; backface-visibility: hidden }
+.album-leaf .album-print { height: 100%; overflow: hidden }
+.leaf-back { background: linear-gradient(90deg,#cabc9e,var(--paper)); transform: rotateY(180deg) }
+.turn-forward { animation: album-turn .65s ease-in-out both }
+.turn-back { animation: album-turn .65s ease-in-out reverse both }
+@keyframes album-turn { from { transform: rotateY(0) } to { transform: rotateY(-180deg) } }
+@keyframes album-appear { from { opacity: 0; transform: translateY(14px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes album-darken { from { background: transparent } }
+@media (max-width: 600px) {
+  .photo-album { width: 98vw; padding-inline: 3px }
+  .album-spread { overflow: clip; border-width: 3px }
+  .album-print { padding: 12px 8px; min-height: 0 }
+  .album-print img, .album-print video, .album-video-space { height: min(42vw,30svh); border-width: 3px }
+  .album-print figcaption { margin-top: 10px }
+  .album-print .album-description { font-size: 14px; line-height: 1.4; text-align: left }
+}
+[data-reduced-motion=true] .photo-album[open], [data-reduced-motion=true] .photo-album::backdrop { animation: none }
+[data-reduced-motion=true] .album-leaf { display: none }
+@media (prefers-reduced-motion: reduce) {
+  .photo-album[open], .photo-album::backdrop { animation: none }
+  .album-leaf { display: none }
+}
+
+.album-controls button[aria-disabled="true"] { opacity: .45; cursor: default }
+
+.album-description { display: block; margin-top: .6em; white-space: pre-line; font: normal 15px/1.55 Georgia,serif }

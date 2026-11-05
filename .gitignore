@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+.npmrc
+.vercel/
+outputs/
+work/
+private-release-archive/
+*.mp3
+*.wav
+*.pdf
+
+# Runtime media is supplied separately in a private build directory.
+/public/*
+!/public/album/
+/public/album/*
+!/public/album/.gitkeep
