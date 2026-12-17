@@ -38,7 +38,9 @@ test('DeenStrive features the confirmed live project URL and project details', (
 
 test('portrait, sleeve artwork and available project media resolve to local public files', () => {
   assert.ok(portrait.alt.trim());
-  assert.ok(statSync(resolve(publicDirectory, `.${portrait.src}`)).size > 0);
+  const photo = readFileSync(resolve(publicDirectory, `.${portrait.src}`));
+  assert.ok(photo.length > 0 && photo.length < 512 * 1024, 'Export the public portrait under 512 KiB');
+  assert.equal(photo.includes(Buffer.from('Exif\0\0')), false, 'Remove EXIF before publishing');
   for (const section of sections) {
     const artwork = `/artwork/${section.toLowerCase()}.svg`;
     assert.ok(statSync(resolve(publicDirectory, `.${artwork}`)).size > 0, `${artwork} must exist`);

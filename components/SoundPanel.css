@@ -1,0 +1,85 @@
+.utilities .sound-trigger {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  color:var(--ink); padding:0;
+}
+.utilities .sound-trigger:is(:hover,[data-active=true],[aria-expanded=true]) { color:#f2ca90 }
+.sound-trigger svg { width:17px }
+.sound-trigger .sound-trigger-label { margin:0 }
+.sound-trigger output { font:inherit; width:5ch; text-align:left }
+
+.sound-panel {
+  --brass:#e4b77d;
+  position:fixed; inset:80px 3.5% auto auto; margin:0; padding:0;
+  width:min(336px, calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 96px);
+  color:var(--ink); background:#191612; border:1px solid #cba26f70; border-radius:7px;
+  box-shadow:0 18px 56px #0009, inset 0 1px #fff1;
+  overflow:auto; overscroll-behavior:contain; scrollbar-color:#95714b transparent;
+}
+.sound-panel::backdrop { background:#09060324 }
+.sound-panel[data-anchor=left] { left:3.5%; right:auto }
+.sound-panel[data-anchor=left], .sound-panel[data-anchor=right] { top:clamp(80px, 19svh, max(80px, 100svh - 494px)) }
+.sound-console { padding:8px 20px 14px }
+.sound-panel button { min-width:44px; display:flex; align-items:center; padding:0; justify-content:center }
+.sound-panel button:focus-visible, .sound-panel input:focus-visible { outline:2px solid #ffe2af; outline-offset:0; box-shadow:none }
+.sound-heading, .ambient-heading { display:flex; align-items:center; justify-content:space-between }
+.sound-heading { margin-bottom:8px }
+.sound-heading h2 { font:normal 26px/1.2 Georgia,serif; margin:0; letter-spacing:-.02em }
+.sound-heading button { margin-right:-12px; color:var(--muted) }
+.sound-meters {
+  display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:5px;
+  background:#0c0a08; border-radius:4px; border-bottom:1px solid #fff2;
+}
+.sound-meter {
+  width:100%; display:block; border-radius:2px;
+  background:radial-gradient(ellipse at 50% 88%,#ffeac1,#dfb47c 74%,#a67942);
+  box-shadow:inset 0 3px 8px #291706a8;
+}
+.sound-master, .ambient-channel {
+  display:grid; grid-template-columns:36px 1fr 36px; align-items:center; gap:8px;
+  font:11px/1.2 monospace; color:var(--brass); text-align:right;
+}
+.sound-master { padding:6px 0; border-bottom:1px solid #c79a6340 }
+.sound-master button { margin-left:-12px; color:var(--ink) }
+.sound-panel input[type=range] {
+  --rail:#554b40; appearance:none; width:100%; height:44px; cursor:pointer; margin:0;
+  background:linear-gradient(to right, var(--brass) var(--level), var(--rail) var(--level)) center / 100% 3px no-repeat;
+}
+.sound-panel input::-webkit-slider-thumb {
+  appearance:none; width:13px; height:13px; border-radius:50%; background:#f5d39f;
+  border:1px solid #c89963; box-shadow:0 1px 3px #0009;
+}
+.sound-panel input::-moz-range-thumb { width:12px; height:12px; border-radius:50%; background:#f5d39f; border:1px solid #c89963 }
+.ambient-heading h3 { margin:0; font:11px monospace; text-transform:uppercase; letter-spacing:.17em; color:var(--brass) }
+.ambient-heading button { color:var(--muted); font:11px monospace; justify-content:end }
+.ambient-channel { grid-template-columns:46% 1fr 36px; color:var(--muted) }
+.ambient-channel button { gap:10px; justify-content:start; font:13px/1.2 Arial,sans-serif; text-align:left; color:var(--ink) }
+.ambient-channel svg { flex:none; color:var(--muted) }
+.ambient-channel[data-active=true], .ambient-channel[data-active=true] :is(svg,button),
+.sound-panel button:hover:not(:disabled), .sound-panel button:hover svg { color:var(--brass) }
+.ambient-channel[data-active=false] input { opacity:.56 }
+.ambient-channel[data-active=false] input:hover, .ambient-channel input:focus-visible { opacity:1 }
+.ambient-channel p { grid-column:1/-1; text-align:left; margin:0; color:#ffcf98 }
+@media(max-width:1060px) {
+  .desk .utilities { gap:12px }
+  .desk header nav { gap:12px }
+}
+@media(max-width:900px), (max-height:580px) {
+  .sound-panel[data-anchor] { inset:0; margin:auto; max-height:calc(100dvh - 24px) }
+  .desk .utilities { gap:6px }
+  .desk header nav { gap:6px }
+}
+@media(max-width:500px) {
+  .sound-trigger .sound-trigger-label, .sound-trigger output { display:none }
+  .desk .utilities button { padding-inline:2px }
+}
+@media(max-width:380px) {
+  .desk .utilities { gap:3px }
+  .desk .utilities button, .desk .lamp-controls { font-size:9px; letter-spacing:0 }
+  .desk .brand { letter-spacing:.18em; padding-inline:0 }
+  .sound-console { padding-inline:14px }
+  .ambient-channel button { font-size:12px; gap:6px }
+}
+@media(forced-colors:active) {
+  .sound-panel input[type=range] { appearance:auto }
+  .sound-meters { display:none }
+}

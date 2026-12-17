@@ -1,0 +1,80 @@
+.pen-note {
+  position:fixed; inset:0; margin:auto; padding:0; border:0; overflow:auto;
+  max-width:calc(100vw - 28px); max-height:calc(100dvh - 28px); width:570px;
+  color:#34281f; color-scheme:light; background:#f1e3c8; border-radius:3px;
+  box-shadow:0 24px 60px #10060094,0 4px 10px #10060060;
+  overscroll-behavior:contain;
+}
+.pen-note::backdrop { background:#0e08047d; backdrop-filter:blur(3px) }
+.pen-sheet {
+  --pad:clamp(22px,5vw,46px);
+  position:relative; padding:20px var(--pad) 24px;
+  background:radial-gradient(ellipse at 40% 20%,#fff9e975,transparent 80%),
+    repeating-linear-gradient(100deg,#754c2105,transparent 1.5px,transparent 4px),
+    linear-gradient(16deg,#ddbe8c4f,transparent 33%,#fffeef22);
+  box-shadow:inset 0 0 24px #935b2017, inset 0 1px #fff4dc;
+}
+.pen-head,.pen-sign,.pen-actions { display:flex; align-items:center; justify-content:space-between }
+.pen-head { color:#664f37; text-transform:uppercase; font:11px monospace; letter-spacing:.19em }
+.pen-head button { font:24px Georgia,serif; width:44px; margin-right:-20px; border-radius:50% }
+.pen-head button:hover { background:#50370e0d }
+.pen-postmark { position:absolute; width:140px; top:51px; right:var(--pad); pointer-events:none }
+.pen-writing { font:italic 20px/1.5 Georgia,serif }
+.pen-writing h2 { font:italic 40px/1.35 Georgia,serif; margin:28px 0 22px }
+.pen-writing textarea,.pen-writing input {
+  width:100%; color:inherit; caret-color:currentColor; background:none; border:0;
+  border-radius:0; outline-offset:4px; font:inherit; display:block; padding:0;
+}
+.pen-writing textarea {
+  --line-height:36px; line-height:var(--line-height); resize:none;
+  height:calc(5 * var(--line-height)); background-attachment:local;
+  background-image:repeating-linear-gradient(transparent,transparent calc(var(--line-height) - 1px),#80644342 calc(var(--line-height) - 1px),#80644342 var(--line-height));
+}
+.pen-writing input { min-height:44px; max-width:65%; border-bottom:1px solid #80644352; font-size:18px }
+.pen-writing :is(input,textarea)::placeholder { color:#756757; opacity:1 }
+.pen-note :is(input,textarea):focus,.pen-note :is(button,a):focus-visible { outline:2px solid #725537; outline-offset:3px; box-shadow:none }
+.pen-note :is(input,textarea):focus { outline:none; box-shadow:0 1px #76532c }
+.pen-sign { margin:18px 0 32px }
+.pen-sign span { color:#746049; font:11px monospace }
+.pen-actions { border-top:1px solid #8365444d; gap:16px; padding-top:18px; font:13px Arial,sans-serif }
+.pen-inks { display:flex; margin-right:auto; margin-left:-8px }
+.pen-inks button { display:grid; place-items:center; width:38px; min-height:44px; border-radius:20px }
+.pen-inks span { width:21px; height:21px; border-radius:50% }
+.pen-inks button[aria-pressed=true] span { outline:1px solid #725537; outline-offset:3px }
+.pen-copy { color:#493427; padding-inline:4px; white-space:nowrap }
+.pen-copy:enabled:hover { text-decoration:underline }
+.pen-email {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  background:#30251d; color:#fff3d7; gap:12px; padding:0 20px; border-radius:30px;
+  text-decoration:none; white-space:nowrap;
+}
+.pen-email[aria-disabled=true],.pen-note button:disabled { opacity:.50; cursor:default }
+.pen-email[href]:hover { background:#553424 }
+.pen-sheet p { margin:15px 0 0; font:12px/1.5 Arial,sans-serif; color:#735e45 }
+@media (max-width:490px) {
+  .pen-sheet { padding-block:10px 18px }
+  .pen-head button { margin-right:-12px }
+  .pen-postmark { width:clamp(76px,24vw,106px); top:48px }
+  .pen-writing h2 { margin:20px 0 16px; font-size:clamp(27px,8vw,36px) }
+  .pen-writing textarea { --line-height:32px; font-size:18px }
+  .pen-writing input { max-width:72%; font-size:16px }
+  .pen-sign { margin:8px 0 18px }
+  .pen-actions { flex-wrap:wrap; padding-top:8px; gap:6px }
+  .pen-email { width:100% }
+}
+@media (max-height:580px) {
+  .pen-sheet { padding-block:8px 14px }
+  .pen-postmark { width:78px; top:39px }
+  .pen-writing h2 { margin:0 0 12px; font-size:28px }
+  .pen-writing textarea { --line-height:30px; height:90px; font-size:17px }
+  .pen-sign { margin:6px 0 12px }
+  .pen-actions { padding-top:8px }
+  .pen-sheet p { margin:8px 0 0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .portfolio[data-reduced-motion=false] .pen-note[open] { animation:unfold-note .43s cubic-bezier(.18,.81,.25,1) }
+}
+@keyframes unfold-note {
+  from { opacity:0; transform:translate(-10%,8%) rotate(-4deg) scale(.95) }
+  to { opacity:1; transform:none }
+}

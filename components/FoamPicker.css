@@ -1,0 +1,78 @@
+.foam-picker { overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#86684b transparent }
+.foam-picker button { touch-action:manipulation }
+.foam-picker button:focus-visible { outline-offset:1px }
+.foam-choices .foam-custom {
+  grid-column:1/-1; display:flex; align-items:center; gap:16px; padding:13px 18px;
+  text-align:left; font-size:17px; background:#ba87480b; border-color:#deb78361;
+}
+.foam-custom .foam-sample { width:40px; color:#ffe3b5 }
+.foam-custom canvas { width:94%; height:94% }
+.foam-custom small { display:block; color:#cabaa8; font:11px/1.5 Arial,sans-serif }
+.foam-custom>svg { margin-left:auto; color:#eac18b }
+.foam-editor { user-select:none; font:13px Arial,sans-serif; color:#f4e5cf }
+.foam-cup {
+  width:min(70%,max(148px,39svh)); aspect-ratio:1; position:relative;
+  margin:34px auto 0; border-radius:50%; isolation:isolate;
+  background:url('/artwork/foam/crema.svg') center/cover,
+    radial-gradient(ellipse farthest-side at 42% 37%,#b27747,#905329 64%,#703b1a 90%,#ce9353);
+  box-shadow:0 9px 12px #0803005e,0 19px 36px #08030054;
+}
+.foam-cup:before {
+  content:""; position:absolute; top:38%; right:-18%; width:19%; height:23%;
+  border-radius:0 55% 55% 0; border:clamp(7px,1.6vw,11px) solid #dfc7a4;
+  box-sizing:border-box; border-left:0; box-shadow:3px 5px 8px #0e080470,inset 4px 3px 5px #0e080468;
+}
+.foam-cup:after {
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  box-shadow:inset 0 0 0 2px #e7ab6c9c,inset 0 2px 8px 4px #3b170d85,inset 0 0 17px 10px #eda1584a,
+    0 0 0 2px #8d5d37,0 -2px 0 5px #b69369,0 0 0 8px #f7e1bd,0 2px 0 10px #b69874,0 6px 10px 9px #0803006b;
+}
+.foam-cup canvas {
+  display:block; width:100%; height:100%; cursor:none; border-radius:50%; touch-action:none;
+  -webkit-touch-callout:none;
+}
+.foam-cup canvas:focus-visible { outline:2px solid var(--accent); outline-offset:15px }
+.foam-tip {
+  position:absolute; top:50%; left:50%; translate:-50% -50%; aspect-ratio:1; border-radius:50%;
+  pointer-events:none; display:none; border:1px solid #ffedcf; background:#ffedc97d; box-shadow:0 0 0 1px #2b100b99;
+}
+.foam-tip[data-erase=true] { background:#3a170b80 }
+.foam-cup canvas:focus-visible+.foam-tip { display:block }
+@media(hover:hover) {
+  .foam-cup canvas:hover+.foam-tip { display:block }
+}
+#foam-hint { margin:27px 0 14px; color:#cabaa8; font:12px/1.5 Arial,sans-serif; text-align:center }
+#foam-hint span+span,.foam-editor:has(canvas:focus-visible) #foam-hint span:first-child { display:none }
+.foam-editor:has(canvas:focus-visible) #foam-hint span+span { display:inline }
+.foam-tools,.foam-size,.foam-actions,.foam-tools button { display:flex; align-items:center }
+.foam-tools { gap:3px; justify-content:space-between }
+.foam-tools button { min-width:44px; padding:0 10px; gap:6px; justify-content:center; border-radius:6px }
+.foam-tools button:nth-child(3) { margin-left:auto }
+.foam-tools button[aria-pressed=true] { background:#ebc28d1f; color:#ffdaab; box-shadow:inset 0 0 0 1px #e7ba7f80 }
+.foam-size { min-height:44px; gap:14px; font-size:12px; color:#e7cfb0; margin:6px 0 13px }
+.foam-size input { accent-color:#e7bd81; cursor:pointer; flex:1; min-width:0; height:38px; margin:0 }
+.foam-size span { width:28px; display:grid; place-items:center }
+.foam-size i { display:block; aspect-ratio:1; border-radius:50%; background:#ffedc9 }
+.foam-actions { gap:10px; border-top:1px solid #fff2; padding-top:18px }
+.foam-actions button { border-radius:6px; border:1px solid #ebc28d40; flex:1 }
+.foam-actions button:last-child { flex:2; background:#ecc693; color:#24180e; font-weight:600 }
+.foam-tools button:enabled:hover,.foam-actions button:first-child:hover { background-color:#ffffff12 }
+.foam-actions button:last-child:enabled:hover { background:#ffe1b7 }
+@media(max-width:410px) {
+  .foam-tools { gap:0 }
+  .foam-tools button { padding-inline:5px; gap:4px; font-size:12px }
+  .foam-tools button[aria-label] { padding:0; min-width:38px }
+  .foam-heading h2 { font-size:clamp(18px,5.65vw,22px) }
+}
+@media(max-height:625px) {
+  .foam-picker { max-height:96svh; padding-block:12px }
+  .foam-heading { margin-bottom:6px }
+  .foam-cup { width:min(64%,max(132px,33svh)); margin-top:19px }
+  #foam-hint { margin:21px 0 7px }
+  .foam-size { margin:0 0 5px }
+  .foam-actions { padding-top:10px }
+}
+@media(forced-colors:active) {
+  .foam-tools button[aria-pressed=true],.foam-choices button[aria-pressed=true] { outline:2px solid Highlight }
+  .foam-cup,.foam-size span { forced-color-adjust:none }
+}

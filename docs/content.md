@@ -8,6 +8,21 @@ Put each photo or video directly in `public/album/`. Supported images are JPEG, 
 
 To edit the first photo’s description, open `public/album/01 - BATTLE OF THE BAND.txt`. Its photo is `01 - BATTLE OF THE BAND.webp`. Each description is a UTF-8 text file with the same basename as its photo or video. Paragraph breaks are preserved. The numeric prefix controls the order across the two-page spreads, and the rest of the media filename sets the displayed title.
 
+## Window photographs
+
+The 3D window and the four weather thumbnails share [lakeside.webp](../public/artwork/lakeside.webp). Each photographer published their photo under the [Unsplash License](https://unsplash.com/license), which permits free use and cropping for a portfolio. The site serves the photos locally.
+
+| View | Photographer and original | Published | Camera |
+| --- | --- | --- | --- |
+| Rain | [Priscilla Du Preez · Fog over a forest lake](https://unsplash.com/photos/foggy-trees-across-lake-B9LlLJYmw74) | 9 Dec 2018 | Canon EOS 6D |
+| Summer | [Rat Ski · Interlaken, Switzerland](https://unsplash.com/photos/a-scenic-view-of-a-lake-surrounded-by-mountains-SMj2DY7QUfw) | 22 Oct 2019 | DJI FC220 |
+| Autumn | [Joni Kuusisto · Lakeside sunrise, Finland](https://unsplash.com/photos/red-and-yellow-trees-beside-body-of-water-during-daytime-eaqWka0lJ_A) | 1 Apr 2020 | Canon EOS 5D Mark III |
+| Snow | [Super Panel · Lizaki, Poland](https://unsplash.com/photos/2-house-in-snow-NXBFQdWR_c8) | 11 Oct 2018 | Canon EOS 50D |
+
+The publication dates and camera models come from the original photo pages. The images were cropped, resized and compressed without generative edits. The weather effects run separately in `three/windowView.ts`.
+
+For replacements, stack four 1792 × 672 px crops in the order above and export a 1792 × 2688 px WebP under 600 KiB. Check the framing from the chair, where the window frame cuts across the upper part of each photo.
+
 ## CV, portrait and links
 
 The CV download reads `public/media/CV_FAIQ.pdf` and the ABOUT portrait reads `public/media/faiq.jpg`. Contact destinations live in `contactLinks`. Add verified project screenshots to `projectImages` in the content file.

@@ -29,6 +29,89 @@ test('closing and reopening a section never changes its mechanical playback stat
   assert.equal(reopened.sectionView,'opening');assert.equal(reopened.pending,null);
  }
 });
+test('eject runs the same section exit as Close while returning the medium once',()=>{
+ for(const phase of ['starting','open','paused','stopping','stopped'] as const){
+  for(const sectionView of ['opening','open','closing'] as const){
+   const current={...playingSection(),phase,sectionView};
+   const hide=reducer(current,{type:'HIDE_SECTION'});
+   const eject=reducer(current,{type:'CLOSE'});
+   assert.equal(eject.phase,'returning');
+   assert.equal(eject.sectionView,'closing');
+   assert.equal(eject.viewRevision,hide.viewRevision);
+   assert.equal(reducer(eject,{type:'CLOSE'}),eject);
+   assert.equal(reducer(eject,{type:'DONE',revision:current.revision}),eject);
+   assert.equal(reducer(eject,{type:'SECTION_VIEW_DONE',revision:eject.viewRevision-1}),eject);
+   const closed=reducer(eject,{type:'SECTION_VIEW_DONE',revision:eject.viewRevision});
+   assert.equal(closed.phase,'returning');
+   assert.equal(closed.sectionView,'closed');
+   assert.equal(closed.revision,eject.revision);
+   assert.equal(canSelect(closed),false);
+   assert.equal(canSelect(done(closed)),true);
+  }
+ }
+});
+
+test('CD track changes use the Close animation while the current disc returns',()=>{
+ for(const [i,section] of sections.entries())for(const step of [-1,1]){
+  const target=sections[(i+step+sections.length)%sections.length];
+  for(const phase of ['starting','open','paused','stopping','stopped'] as const){
+   for(const sectionView of ['opening','open','closing','closed'] as const){
+    const current={...playingSection(section),phase,sectionView};
+    const close=reducer(current,{type:'HIDE_SECTION'});
+    const change=reducer(current,{type:'CHANGE_TRACK',section:target});
+    assert.equal(change.sectionView,close.sectionView);
+    assert.equal(change.viewRevision,close.viewRevision);
+    assert.equal(change.phase,'returning');
+    assert.equal(change.section,section);
+    assert.equal(change.pending,target);
+    assert.equal(reducer(change,{type:'CHANGE_TRACK',section:'SKILLS'}),change);
+    assert.equal(reducer(change,{type:'DONE',revision:current.revision}),change);
+    const hidden=reducer(change,{type:'SECTION_VIEW_DONE',revision:change.viewRevision});
+    assert.equal(hidden.sectionView,'closed');
+    assert.equal(hidden.section,section);
+    const loading=done(hidden);
+    assert.equal(loading.phase,'extracting');
+    assert.equal(loading.section,target);
+    assert.equal(loading.pending,null);
+   }
+  }
+ }
+});
+
+test('a quick CD return keeps the outgoing content until the fade completes and allows cancel',()=>{
+ const loading=reducer(initial,{type:'CHANGE_TRACK',section:'CONTACT'});
+ assert.equal(loading.phase,'extracting');
+ const ready=done(done(done(loading)));
+ const change=reducer(reducer(ready,{type:'PLAY'}),{type:'CHANGE_TRACK',section:'WORK'});
+ const returned=done(change);
+ assert.equal(returned.phase,'idle');
+ assert.equal(returned.section,'CONTACT');
+ assert.equal(returned.sectionView,'closing');
+ assert.equal(reducer(returned,{type:'CHANGE_TRACK',section:'ABOUT'}),returned);
+ assert.equal(reducer(returned,{type:'SECTION_VIEW_DONE',revision:change.viewRevision-1}),returned);
+ const finish={type:'SECTION_VIEW_DONE',revision:change.viewRevision} as const;
+ const replacement=reducer(returned,finish);
+ assert.equal(replacement.phase,'extracting');
+ assert.equal(replacement.section,'WORK');
+ assert.equal(replacement.sectionView,'closed');
+ assert.equal(replacement.pending,null);
+ assert.equal(reducer(replacement,finish),replacement);
+ const cancelled=reducer(reducer(returned,{type:'CLOSE'}),finish);
+ assert.equal(cancelled.phase,'idle');
+ assert.equal(cancelled.pending,null);
+ assert.equal(cancelled.sectionView,'closed');
+});
+
+test('a fast return waits for the panel fade before the desk allows another selection',()=>{
+ const eject=reducer(playingSection(),{type:'CLOSE'});
+ const returned=done(eject);
+ assert.equal(returned.phase,'idle');
+ assert.equal(returned.sectionView,'closing');
+ assert.equal(canSelect(returned),false);
+ assert.equal(canSelect(reducer(returned,{type:'SECTION_VIEW_DONE',revision:eject.viewRevision})),true);
+ assert.equal(reducer(closedSection(),{type:'CLOSE'}).sectionView,'closed');
+});
+
 test('switching returns the outgoing record before loading exactly one requested record',()=>{
  for(const origin of sections)for(const section of sections){
   if(section===origin)continue;

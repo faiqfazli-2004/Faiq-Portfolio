@@ -1,0 +1,10 @@
+* text=auto
+*.glb binary
+*.exr binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary

@@ -124,3 +124,20 @@ test('playback rejections are handled, failed files are disabled, and disposal r
   assert.ok(created.every(player => player.pauses === 1 && player.source === ''));
   assert.ok(created.every(player => player.listeners.size === 0 && player.loads === 2));
 });
+
+test('speaker mute silences desk effects and the default level restores their original balance', () => {
+  const players: MockAudio[] = [];
+  const sounds = createSoundEffects(src => {
+    const player = new MockAudio(src);
+    players.push(player);
+    return player;
+  });
+  const original = players.map(player => player.volume);
+  sounds.setVolume(0);
+  assert.ok(players.every(player => player.volume === 0));
+  sounds.setVolume(1);
+  assert.ok(players.every(player => player.volume > 0 && player.volume <= 1));
+  sounds.setVolume(.35);
+  assert.ok(players.every((player, i) => Math.abs(player.volume - original[i]) < 1e-8));
+  sounds.dispose();
+});

@@ -1,53 +1,28 @@
 # FAIQ — The Vinyl Archive
 
-An interactive portfolio set on a 3D desk. Choose a record to explore WORK, ABOUT, SKILLS, JOURNEY or CONTACT. Press **Play** to start its track and reveal the section. Close the section to return to the desk while the song continues. Choose another sleeve to return the current record and cue the next. Reading Mode opens the same content without entering the 3D scene.
+A Next.js portfolio with a turntable, cassette deck and CD player. Visitors can enter the listening room or use reading mode. Without JavaScript the landing page offers the project, contact and CV links.
 
-The desk also includes an adjustable lamp, four latte-art designs and a photo album with captions, video support and two-page spreads.
+## Local preview
 
-## Run locally
+Use Node.js 24 and npm. From this folder run `npm ci`, then `npm run dev`. The development server listens on [127.0.0.1:3000](http://127.0.0.1:3000). In PowerShell use `npm.cmd` if script execution is disabled.
 
-Use Node.js 24 and npm 11 (verified baseline: Node 24.18.0 and npm 11.16.0). From the project root:
+Run `npm run check` for lint, TypeScript, tests and a production build. Use `npm run start -- --hostname 127.0.0.1` to preview that build locally. The Windows launcher in the parent project's `outputs` directory also starts the production preview.
 
-```sh
-npm ci
-npm exec -- next typegen --webpack
-npm run typecheck -- --incremental false
-npm run dev
-```
+## Release
 
-Open the loopback address printed by Next.js. Use **Skip 3D** to explore the text sections with a source-only checkout. The art, photos, model, music and CV for the complete experience are supplied separately. Without those files, images and downloads are unavailable and the desk may enter its fallback. The empty album directory is intentional.
+Use this folder as the Next.js project root. Install with `npm ci`, build with `npm run build` and serve through the Next.js runtime. A standalone Node host can start the server with `npm start` and provide `PORT`. The app uses the built-in image optimizer and reads album captions during the build.
 
-## Full experience and checks
+Set `SITE_URL` to the final public origin including HTTPS before building for a custom domain. Vercel can supply its production or preview hostname automatically. When no host is configured, the local build omits absolute canonical and image URLs. The share image is `public/share.jpg`.
 
-For a private production build, supply the authorised media at its existing locations **before** running tests or building. The server reads album filenames and descriptions when preparing the home page.
+Before release, run `npm audit` and `npm run check`. Verify the exact source tree includes the media, models and current CV. Keep local credentials, build caches, source Blender files and older deployment directories outside the release. The app does not require account credentials or a database.
 
-| Location | Files |
-|---|---|
-| `public/audio/` | `WORK.mp3`, `ABOUT.mp3`, `SKILLS.mp3`, `JOURNEY.mp3`, `CONTACT.mp3` |
-| `public/media/` | `CV_FAIQ.pdf` and the ABOUT portrait `faiq.jpg` |
-| `public/album/` | Numbered photos or videos, with optional matching UTF-8 `.txt` captions |
-| `public/sound effect/` | `ui-hover.wav`, `ui-select.mp3`, `vinyl-start.mp3`, `vinyl-stop.mp3`, `flipping-page.mp3` |
-| `public/models/world.glb` | Desk scene with the named meshes expected by the camera, lighting and transfer code |
-| `public/artwork/` | Five lowercase section SVGs and `foam/{love,swan,pegasus,rabbit}.svg` |
-| `public/preview.webp` | Landing-page desk render |
+## Interaction
 
-```sh
-npm test
-npm run build
-npm start
-```
+Choose a player, then select a sleeve or case on the desk or in the navigation. Press Play to start the music and open its section. Close returns to the room and keeps the music playing. Eject or Return record takes the media back to its case. Reduced motion shortens transfers and disables continuous rotation and mouse-follow.
 
-The full test suite checks the real files and model geometry. Run it in a privately assembled copy with the assets present. The repository's ignore rules keep local media and build outputs out of routine Git operations.
+## Maintenance
 
-## Source guide
-
-| Directory | Purpose |
-|---|---|
-| `app/` | Next.js App Router entry, page metadata and global styling |
-| `components/` | Entry screen, section views, playback controls, photo album, lamp and latte-art controls |
-| `lib/` | Content, interaction state, section presentation, audio registries and album loading |
-| `three/` | React Three Fiber scene, responsive camera, lamp movement and record transfers |
-| `tests/` | Node test suite for content, media paths, interactions and scene geometry |
-| `docs/` | [Editing content and media](docs/content.md) |
-
-Built with Next.js, React, TypeScript, Three.js, React Three Fiber and Drei. Exact versions are in `package.json` and `package-lock.json`.
+- [Content and media](docs/content.md) covers the five sections, project links, photo album, artwork and audio.
+- Update the public PDF at `public/media/CV_FAIQ.pdf`. Contact and the no-JavaScript page use the same link. Export the 3:2 portrait as a metadata-free JPEG at `public/media/faiq.jpg`.
+- The room uses `public/models/world-v2.glb`, `world-v2-reflection.exr` and `desk-occlusion.png`. The cassette and CD models load on demand.
+- Edit presentation and navigation in `components/Portfolio.tsx`, `components/SectionContent.tsx` and `lib/machine.ts`. Scene behavior lives in `three/World.tsx` and the player modules under `three`.

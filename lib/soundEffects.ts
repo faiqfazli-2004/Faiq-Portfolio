@@ -49,6 +49,10 @@ export function createSoundEffects(
   }
 
   return {
+    setVolume(volume: number) {
+      // Keep the authored effect balance at the desk's initial 35% setting.
+      for (const [name, player] of players) player.volume = Math.min(1, effects[name].volume * volume / .35);
+    },
     play(effect: SoundEffect) {
       if (disposed || unavailable.has(effect)) return;
       const player = players.get(effect);

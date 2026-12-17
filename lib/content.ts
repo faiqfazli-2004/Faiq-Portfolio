@@ -28,8 +28,8 @@ export const content: Record<Section, PortfolioContent> = {
   },
   ABOUT: {
     subtitle: 'FAIQ—002 / Behind the records', title: 'FAIQ',
-    paragraphs: ["I’m FAIQ, a student developer at Politeknik Sultan Mizan Zainal Abidin in Malaysia. I completed Semester 5 in 2026 and am preparing for an internship.", 'I enjoy building practical software and learning how thoughtful technology can make everyday experiences more organised and accessible. DeenStrive gave me hands-on experience with Flutter and Firebase; I’m now exploring web development and interactive 3D.'],
-    tracks: ['PSMZA / Malaysia', 'Semester 5 completed', 'Preparing for internship'],
+    paragraphs: ["I’m FAIQ, a student developer at Politeknik Sultan Mizan Zainal Abidin in Malaysia. I’m currently a software engineering intern at JOM MAHIR SDN. BHD.", 'I enjoy building practical software and learning how thoughtful technology can make everyday experiences more organised and accessible. DeenStrive gave me hands-on experience with Flutter and Firebase. I’m now exploring web development and interactive 3D.'],
+    tracks: ['PSMZA / Malaysia', 'Semester 5 completed', 'Software engineering intern'],
     blocks: [
       { title: 'The connection to music', paragraphs: ['Music is part of how I think about rhythm, atmosphere and creative expression. The Vinyl Archive brings that interest into my portfolio: choose a record, settle into a story, and explore the work behind it.'] },
       { title: 'Learning by building', paragraphs: ['I like learning through projects, from mobile development with Flutter and Firebase to web development and interactive 3D. I’m interested in practical functionality, clear interfaces and visual craft.'] },
@@ -48,21 +48,21 @@ export const content: Record<Section, PortfolioContent> = {
     subtitle: 'FAIQ—004 / The archive', title: 'Learning, one record at a time.',
     paragraphs: ['A few verified milestones in my education, projects and current learning.'], tracks: [],
     blocks: [
-      { title: 'Semester 5 completed', label: '2026 / EDUCATION', paragraphs: ['Completed Semester 5 at Politeknik Sultan Mizan Zainal Abidin and began preparing for the next stage: internship.'] },
+      { title: 'Semester 5 completed', label: '2026 / EDUCATION', paragraphs: ['I completed Semester 5 of my Diploma in Information Technology at Politeknik Sultan Mizan Zainal Abidin.'] },
       { title: 'DeenStrive', label: 'COMPLETED / SOLO MOBILE PROJECT', paragraphs: ['Built a Flutter and Firebase mobile application for mosque attendance and student engagement.'] },
       { title: 'The Vinyl Archive', label: 'ONGOING / WEB DEVELOPMENT', paragraphs: ['Building a portfolio that brings together web development, interactive 3D, vinyl records and music.'] },
-      { title: 'Internship preparation', label: 'CURRENT NEXT STEP', paragraphs: ['Preparing for internship opportunities while continuing to develop my software skills.'] },
+      { title: 'Software Engineering Internship', label: 'CURRENT STEP', paragraphs: ['I’m completing my industrial training at JOM MAHIR SDN. BHD., where I apply what I’ve learned to software projects.'] },
     ],
   },
   CONTACT: {
     subtitle: 'FAIQ—005 / Keep in touch', title: 'Let’s connect.',
-    paragraphs: ['Have an opportunity, a project, or an idea worth exploring?', "I’m preparing for the next stage of my development journey and am open to connecting with people who value thoughtful software, creative problem-solving and meaningful digital experiences."],
-    tracks: ['Internship opportunities', 'Projects & collaboration'],
+    paragraphs: ['Have a project or an idea worth exploring?', 'I’d love to hear from people working on mobile apps, interactive websites or creative projects.'],
+    tracks: ['Software development', 'Projects & collaboration'],
     blocks: [{ title: 'Find a way to connect', paragraphs: ['Reach me by email or GitHub, or download my CV below.'] }],
   },
 };
 
-export const portrait = { src: '/media/faiq.jpg', alt: 'FAIQ performing with a guitar on stage', width: 6720, height: 4480 } as const;
+export const portrait = { src: '/media/faiq.jpg', alt: 'FAIQ performing with a guitar on stage', width: 1800, height: 1200 } as const;
 export const projectImages: { src: string; alt: string; caption: string }[] = [];
 export const contactLinks: ContentLink[] = [
   { label: 'Email me', href: 'mailto:faiqfazli2004@gmail.com' },

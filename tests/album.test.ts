@@ -17,3 +17,10 @@ test('mixed media keep their numeric order and optional plain-text descriptions'
     { kind: 'video', src: '/album/10%20-%20Encore.MP4', caption: 'Encore', description: '' },
   ]);
 });
+
+test('the live album pairs photo titles with their captions', async () => {
+  const pages = await readAlbum(path.resolve(import.meta.dirname, '../public/album'));
+  const talent = pages.find(page => page.caption === 'WINNER KOLEJ KOMUNITI TALENT');
+  assert.ok(talent?.description.includes('Kolej Komuniti Talent Competition'));
+  assert.ok(pages.every(page => !page.caption.includes('WINNIER')));
+});
