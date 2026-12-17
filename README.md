@@ -1,6 +1,19 @@
 # FAIQ — The Vinyl Archive
 
+**Live portfolio** · [faiqfazli-portfolio.vercel.app](https://faiqfazli-portfolio.vercel.app/) · [Editing guide](docs/content.md) · [Add album photos](docs/content.md#add-an-album-photo)
+
 A Next.js portfolio with a turntable, cassette deck and CD player. Visitors can enter the listening room or use reading mode. Without JavaScript the landing page offers the project, contact and CV links.
+
+## Updating the portfolio
+
+| To change | Where to edit |
+| --- | --- |
+| A typo, project, skill or milestone | Find the section in [`lib/content.ts`](lib/content.ts). Reading mode and the 3D room share this text. |
+| A photo title or description | The filename sets the title. Edit the matching `.txt` file in [`public/album/`](public/album/) for the description. [See an example](docs/content.md#fix-a-typo). |
+| A new album photo | Add the image and optional matching text file to [`public/album/`](public/album/). The album picks them up at build time. |
+| CV or contact links | Replace [`public/media/CV_FAIQ.pdf`](public/media/CV_FAIQ.pdf) under the same name, or edit `contactLinks` in [`lib/content.ts`](lib/content.ts). |
+
+**Every push to `main` publishes to Vercel.** The [editing guide](docs/content.md#preview-and-publish) covers GitHub uploads, local preview and how to check the live result. No ZIP upload is needed.
 
 ## Local preview
 

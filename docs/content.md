@@ -1,12 +1,64 @@
 # Maintaining portfolio content
 
-Paths below start at the website root. Edit the five sections, mobile case study, project screenshots and contact links in `lib/content.ts`. The reading view and 3D experience share `components/SectionContent.tsx`.
+Paths start at the repository root, the folder containing `package.json`. In the original Windows workspace this is the `web` folder. Vercel builds [the live portfolio](https://faiqfazli-portfolio.vercel.app/) from GitHub's `main` branch.
 
-## Photos, videos and captions
+## Fix a typo
 
-Put each photo or video directly in `public/album/`. Supported images are JPEG, PNG, WebP and AVIF. Videos can be MP4 or WebM. MP4 with H.264 video and AAC audio is a practical choice for browser playback.
+- **Section text** — Open [`lib/content.ts`](../lib/content.ts), search for a few words around the typo, and edit the text inside the quotes. Keep the surrounding punctuation. The same copy appears in reading mode and the 3D room.
+- **Album title** — Rename the photo and its matching text file together. Photo 07 already has the corrected title. The pair is `07 - WINNER KOLEJ KOMUNITI TALENT.jpeg` and `07 - WINNER KOLEJ KOMUNITI TALENT.txt`. Keep the number to preserve its position.
+- **Album description** — Edit only the [matching text file](../public/album/07%20-%20WINNER%20KOLEJ%20KOMUNITI%20TALENT.txt). Save it as UTF-8. Blank lines separate paragraphs.
 
-To edit the first photo’s description, open `public/album/01 - BATTLE OF THE BAND.txt`. Its photo is `01 - BATTLE OF THE BAND.webp`. Each description is a UTF-8 text file with the same basename as its photo or video. Paragraph breaks are preserved. The numeric prefix controls the order across the two-page spreads, and the rest of the media filename sets the displayed title.
+For a single text edit on GitHub, open the file, click the pencil, review the diff and choose **Commit changes**. A commit to `main` goes live after Vercel finishes building. For a rename involving two files, use the local workflow below so both names change together.
+
+## Add an album photo
+
+1. Open [`public/album/`](../public/album/). Pick the next unused number. With seven photos, the next one is `08`.
+2. Name the image `08 - GRADUATION DAY.jpg`, for example. Use its actual file extension. The album displays **GRADUATION DAY** and puts it beside photo 07.
+3. For a description, create `08 - GRADUATION DAY.txt` beside it. Everything before the extension must match exactly, including spaces and capital letters. Turn on file extensions in Windows Explorer to catch names like `.txt.txt`.
+4. On GitHub, open the album folder and choose **Add file → Upload files**. Upload both files together and commit to `main` when ready. Alternatively, copy them into the local album folder and follow [Preview and publish](#preview-and-publish).
+5. Open the live site, choose **Skip 3D** → **Photo album**, and use **Next** to check the last spread. Photo 09 starts a new spread automatically.
+
+The [album reader](../lib/album.ts) scans files directly inside the folder and sorts them by number. It accepts JPG, JPEG, PNG, WebP, AVIF, MP4 and WebM. Subfolders are skipped. No list or page count needs editing. The files are public, so remove private location metadata before uploading.
+
+## Preview and publish
+
+If you already committed on GitHub, run `git pull --ff-only` in your clean local checkout to sync it. You can skip the local commit and push.
+
+For local edits, start in the repository root on `main`. Run `git status` and `git pull --ff-only` before editing. Use Node.js 24 and run `npm ci` on first setup or when the lockfile changes. In PowerShell, use `npm.cmd` if script execution is disabled.
+
+1. Run `npm run dev`, open [the local preview](http://127.0.0.1:3000/), and check the changed section or album spread.
+2. Stop the preview with **Ctrl+C**. Run `npm run check` for lint, types, tests and a production build.
+3. Stage only the files you changed. For the photo example, run the following commands. Omit the second filename if you skipped the description. For a text edit, use `git add -- lib/content.ts` instead of the photo command. For a rename, stage both the old and new paths.
+
+   ```powershell
+   git add -- "public/album/08 - GRADUATION DAY.jpg" "public/album/08 - GRADUATION DAY.txt"
+   git diff --cached --stat
+   git diff --cached
+   ```
+
+4. Once the staged changes look right, publish them with a message describing the edit.
+
+   ```powershell
+   git commit -m "Add graduation day to the photo album"
+   git push origin main
+   ```
+
+5. Wait for Vercel to mark the new commit **Ready**, then refresh the [live portfolio](https://faiqfazli-portfolio.vercel.app/). The release ZIP is a snapshot and does not control the live site.
+
+## If an edit does not appear
+
+| Symptom | What to check |
+| --- | --- |
+| Photo missing | Check the extension and folder, then confirm the file is visible on GitHub's `main` branch. |
+| Photo visible but description missing | Compare the two filenames character by character. The note must end in lowercase `.txt`. |
+| Old content still live | Check the latest Vercel production deployment against the GitHub commit. If the build failed, open its log and run `npm run check` locally. |
+| Test fails after editing photo 07 | [The album test](../tests/album.test.ts) checks its title and a phrase in its description. If the new wording is intentional, update the expected wording and keep the spelling check. |
+
+## Update a project or add a milestone
+
+Open [`lib/content.ts`](../lib/content.ts). Use `WORK.links` for project URLs, `SKILLS.blocks` for skill groups and `JOURNEY.blocks` for timeline entries. To add a milestone, copy a neighboring block, change its title and text, and keep the entries in date order. Each entry appears in both views.
+
+For a Work screenshot, place the image in `public/media/` and add an object to the `projectImages` array with `src`, `alt` and `caption`. A file at `public/media/dashboard.webp` uses the browser path `/media/dashboard.webp`. The gallery appears when the array has an entry.
 
 ## Window photographs
 
@@ -32,6 +84,8 @@ The CV download reads `public/media/CV_FAIQ.pdf` and the ABOUT portrait reads `p
 The five entries in `audioTracks` map sections to `WORK.mp3`, `ABOUT.mp3`, `SKILLS.mp3`, `JOURNEY.mp3` and `CONTACT.mp3` in `public/audio/`. Playback begins after the visitor presses Play. Sound effects have a separate registry in `lib/soundEffects.ts`.
 
 The five sleeve SVGs in `public/artwork/` use lowercase section names. Each design appears on its 3D sleeve and in the content header. Run `npm test` and `npm run build` after changing content or media, then check the result in both reading and 3D views.
+
+For CD covers, replace the matching JPEG in [`public/artwork/cd/`](../public/artwork/cd/). Keep the existing lowercase filename, such as `work.jpg`. The case and disc use the same photo, so check both crops in the room.
 
 ## Evidence boundary
 
