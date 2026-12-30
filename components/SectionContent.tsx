@@ -1,14 +1,16 @@
 import { content, contactLinks, portrait, projectImages, type ContentLink } from '../lib/content';
 import type { Section } from '../lib/machine';
 import Image from 'next/image';
+import GameProject from './GameProject';
 
 export default function SectionContent({ section }: { section: Section }) {
   const info = content[section];
   const links: ContentLink[] = section === 'CONTACT' ? contactLinks : info.links ?? [];
   return <article className={`record-content record-${section.toLowerCase()}`} aria-labelledby="section-title">
+    {section === 'WORK' && <GameProject />}
     <div className="record-cover"><img src={`/artwork/${section.toLowerCase()}.svg`} alt={`${section} sleeve, catalogue FAIQ—00${['WORK','ABOUT','SKILLS','JOURNEY','CONTACT'].indexOf(section)+1}`} width="640" height="640" /></div>
     <p className="eyebrow">{info.subtitle}</p>
-    <h2 id="section-title" tabIndex={-1}>{info.title}</h2>
+    <h2 id={section === 'WORK' ? 'deenstrive-title' : 'section-title'} tabIndex={-1}>{info.title}</h2>
     {info.paragraphs.map(p => <p key={p}>{p}</p>)}
     {info.tracks.length > 0 && <ul className="tracklist">{info.tracks.map((t,i) => <li key={t}><span>{String(i+1).padStart(2,'0')}</span>{t}</li>)}</ul>}
     {links.length > 0 && <div className="content-links">{links.map(link => <a key={link.href} href={link.href} download={link.download} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} className={link.featured ? 'project-live-link' : undefined} aria-label={link.external ? `${link.label} (opens in a new tab)` : undefined}>{link.label} <span aria-hidden="true">↗</span></a>)}</div>}

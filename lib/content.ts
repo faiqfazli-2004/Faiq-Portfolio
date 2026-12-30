@@ -2,6 +2,16 @@ import type { Section } from './machine';
 
 export const sections: Section[] = ['WORK', 'ABOUT', 'SKILLS', 'JOURNEY', 'CONTACT'];
 export const repository = 'https://github.com/faiqfazli-2004/DeenStrive-Application';
+export const gameProject = {
+  title: 'Trust Me, Bro!',
+  path: '/work/trust-me-bro',
+  repository: 'https://github.com/faiqfazli-2004/Trust-Me-Bro',
+  summary: 'I built a live game show for my family. Each speaker gets three to five minutes to defend a ridiculous theory. Three judges score the talk while the audience votes on their phones.',
+  stack: 'React / Node.js / SQLite / WebSockets',
+  video: '/media/trust-me-bro.mp4',
+  poster: '/media/trust-me-bro.webp',
+  captions: '/media/trust-me-bro.vtt',
+};
 export const reviewedRevision = 'ca16309874bc89abcdc51505948cf518788668cd';
 export type ContentBlock = { title: string; label?: string; paragraphs?: string[]; items?: string[] };
 export type ContentLink = { label: string; href: string; download?: string; external?: boolean; featured?: boolean };
@@ -11,7 +21,7 @@ export type PortfolioContent = {
 };
 export const content: Record<Section, PortfolioContent> = {
   WORK: {
-    subtitle: 'FAIQ—001 / Featured project', title: 'DeenStrive',
+    subtitle: 'FAIQ—001 / Side B · Featured project', title: 'DeenStrive',
     paragraphs: ['A gamified smart mosque attendance and engagement system, built as a solo mobile project with Flutter, Dart and Firebase.'],
     tracks: ['Solo project', 'Complete', 'Flutter / Dart / Firebase'],
     links: [
@@ -37,11 +47,12 @@ export const content: Record<Section, PortfolioContent> = {
   },
   SKILLS: {
     subtitle: 'FAIQ—003 / The tracklist', title: 'Tools & techniques',
-    paragraphs: ['A project-based snapshot of tools used in DeenStrive and this portfolio. No proficiency scores; experience varies by technology.'], tracks: [],
+    paragraphs: ['Tools I’ve used to build DeenStrive, Trust Me, Bro! and this portfolio.'], tracks: [],
     blocks: [
       { title: 'Mobile development', label: 'SIDE A / DEENSTRIVE', items: ['Flutter & Dart — mobile UI and client workflows.', 'Provider — authentication state.', 'Firebase Authentication, Cloud Firestore, Storage and Cloud Messaging.', 'NFC, geolocation, image selection and permissions.', 'Cloud Functions — client-side callable integration; server rules are not part of this portfolio evidence.'] },
       { title: 'Web & interactive 3D', label: 'SIDE B / THIS PORTFOLIO', items: ['TypeScript, React and Next.js.', 'Three.js and React Three Fiber.', 'HTML, CSS, responsive interfaces and accessible interaction.'] },
-      { title: 'Creative tools', label: 'SIDE C / EXPLORING', items: ['Blender and 3D asset workflows.', 'Interactive web development, animation and interaction design.'] },
+      { title: 'Real-time web apps', label: 'SIDE C / TRUST ME, BRO!', items: ['React and Vite for the TV, host and phone interfaces.', 'Node.js, Express and SQLite for game state and scoring.', 'WebSockets to keep the room in sync.'] },
+      { title: 'Creative tools', label: 'SIDE D / EXPLORING', items: ['Blender and 3D asset workflows.', 'Interactive web development, animation and interaction design.'] },
     ],
   },
   JOURNEY: {
@@ -51,6 +62,7 @@ export const content: Record<Section, PortfolioContent> = {
       { title: 'Semester 5 completed', label: '2026 / EDUCATION', paragraphs: ['I completed Semester 5 of my Diploma in Information Technology at Politeknik Sultan Mizan Zainal Abidin.'] },
       { title: 'DeenStrive', label: 'COMPLETED / SOLO MOBILE PROJECT', paragraphs: ['Built a Flutter and Firebase mobile application for mosque attendance and student engagement.'] },
       { title: 'The Vinyl Archive', label: 'ONGOING / WEB DEVELOPMENT', paragraphs: ['Building a portfolio that brings together web development, interactive 3D, vinyl records and music.'] },
+      { title: gameProject.title, label: 'FULL-STACK / GAME SHOW', paragraphs: ['Built a family presentation game and rehearsed a full show with 15 simulated devices, from the first spin to the final awards.'] },
       { title: 'Software Engineering Internship', label: 'CURRENT STEP', paragraphs: ['I’m completing my industrial training at JOM MAHIR SDN. BHD., where I apply what I’ve learned to software projects.'] },
     ],
   },

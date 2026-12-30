@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { content, contactLinks, portrait, projectImages, sections } from '../lib/content.ts';
+import { content, contactLinks, gameProject, portrait, projectImages, sections } from '../lib/content.ts';
 
 const publicDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 
@@ -34,6 +34,16 @@ test('DeenStrive features the confirmed live project URL and project details', (
   assert.equal(liveProject.external, true);
   assert.equal(liveProject.featured, true);
   assert.ok(project.links?.some(link => link.href === 'https://github.com/faiqfazli-2004/DeenStrive-Application'));
+});
+
+test('Trust Me, Bro! links to its public source and includes a web-ready demo', () => {
+  assert.equal(gameProject.repository, 'https://github.com/faiqfazli-2004/Trust-Me-Bro');
+  const file = (path: string) => readFileSync(resolve(publicDirectory, `.${path}`));
+  const video = file(gameProject.video);
+  assert.equal(video.subarray(4, 8).toString(), 'ftyp');
+  assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
+  assert.equal(file(gameProject.poster).subarray(8, 12).toString(), 'WEBP');
+  assert.match(file(gameProject.captions).toString(), /^WEBVTT/);
 });
 
 test('portrait, sleeve artwork and available project media resolve to local public files', () => {

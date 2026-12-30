@@ -1,5 +1,6 @@
 import path from 'node:path';
 import Portfolio from '../components/Portfolio';
+import GameProject from '../components/GameProject';
 import { readAlbum } from '../lib/album';
 import { contactLinks, content } from '../lib/content';
 
@@ -11,6 +12,7 @@ export default async function Page() {
         <p className="eyebrow">FAIQ / THE VINYL ARCHIVE</p>
         <h1>Work, life &amp; music.</h1>
         <p>{content.ABOUT.paragraphs[0]}</p>
+        <GameProject />
         <h2>{content.WORK.title}</h2>
         <p>{content.WORK.paragraphs[0]}</p>
         <div className="content-links">

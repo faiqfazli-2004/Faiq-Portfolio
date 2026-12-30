@@ -322,7 +322,7 @@ export default function Portfolio({pages}:{pages:AlbumPage[]}){
   {flat&&<section className="flat-content" aria-labelledby="reading-title"><p className="eyebrow">THE COLLECTION / READING MODE</p><h1 id="reading-title">Work, life & music.</h1>{body}<PlaybackControls audio={audio} section={displaySection} status={playback} error={audioError} volume={volume} busy={state.phase==='stopping'} onPlay={startPlayback} onPause={pausePlayback} onStop={stopPlayback} onVolumeChange={changeVolume}/><button className="text-button" onClick={enterScene}>Back to the 3D space ↗</button></section>}
   {!flat&&(active||sectionVisible)&&<section className="section-panel record-panel" aria-labelledby="section-title" hidden={!sectionVisible} inert={!active}>
    <div className="panel-toolbar"><button ref={sectionCloseButton} onClick={hideSection} aria-label={`Close ${state.section}; keep music playing`}>CLOSE {state.section} ×</button><button onClick={skip}>READING MODE ↗</button></div>
-   {body}
+   {sectionVisible && body}
    <PlaybackControls audio={audio} section={state.section} status={playback} error={audioError} volume={volume} busy={state.phase==='stopping'} onPlay={startPlayback} onPause={pausePlayback} onStop={stopPlayback} onVolumeChange={changeVolume}/>
    <button className="text-button" onClick={hideSection}>Back to the desk · keep listening ↙</button>
   </section>}
