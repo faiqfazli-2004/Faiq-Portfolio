@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { content, contactLinks, deenProject, featuredProjects, gameProject, portrait, projectImages, sections } from '../lib/content.ts';
+import { content, contactLinks, deenProject, featuredProjects, gameProject, portrait, projectImages, sections, vinylProject } from '../lib/content.ts';
 
 const publicDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 
@@ -36,13 +36,18 @@ test('DeenStrive features the confirmed live project URL and project details', (
   assert.ok(project.links?.some(link => link.href === 'https://github.com/faiqfazli-2004/DeenStrive-Application'));
 });
 
-test('Work links to both projects and their distinct demos', () => {
-  assert.deepEqual(featuredProjects, [gameProject, deenProject]);
+test('Work links to the game, mobile app and portfolio with distinct demos', () => {
+  assert.equal(content.WORK.title, 'Selected work');
+  assert.deepEqual(featuredProjects, [gameProject, deenProject, vinylProject]);
   assert.equal(gameProject.repository, 'https://github.com/faiqfazli-2004/Trust-Me-Bro');
   assert.equal(deenProject.repository, 'https://github.com/faiqfazli-2004/DeenStrive-Application');
   assert.equal(deenProject.site, 'https://deenstrive.web.app/');
   assert.equal(deenProject.path, '/work/deenstrive');
-  assert.notEqual(gameProject.video, deenProject.video);
+  assert.equal(vinylProject.repository, 'https://github.com/faiqfazli-2004/Faiq-Portfolio');
+  assert.equal(vinylProject.path, '/work/the-vinyl-archive');
+  for (const key of ['path', 'video', 'poster', 'captions'] as const) {
+    assert.equal(new Set(featuredProjects.map(p => p[key])).size, featuredProjects.length);
+  }
 });
 
 for (const project of featuredProjects) test(`${project.title} includes a web-ready demo and captions`, () => {

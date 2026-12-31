@@ -32,7 +32,19 @@ export const deenProject: FeaturedProject = {
   captions: '/media/deenstrive.vtt',
   demoLabel: 'App walkthrough', duration: 28,
 };
-export const featuredProjects = [gameProject, deenProject];
+export const vinylProject: FeaturedProject = {
+  title: 'The Vinyl Archive',
+  label: 'FAIQ—001 / BONUS TRACK · 3D PORTFOLIO',
+  path: '/work/the-vinyl-archive',
+  repository: 'https://github.com/faiqfazli-2004/Faiq-Portfolio',
+  summary: 'I turned my portfolio into a listening room. Pick a record, tape or CD to explore my projects, skills and story, or switch to reading mode for a quicker look.',
+  stack: 'Next.js / TypeScript / Three.js / React Three Fiber',
+  video: '/media/the-vinyl-archive.mp4',
+  poster: '/media/the-vinyl-archive.webp',
+  captions: '/media/the-vinyl-archive.vtt',
+  demoLabel: 'Portfolio tour', duration: 28,
+};
+export const featuredProjects = [gameProject, deenProject, vinylProject];
 export const reviewedRevision = 'ca16309874bc89abcdc51505948cf518788668cd';
 export type ContentBlock = { title: string; label?: string; paragraphs?: string[]; items?: string[] };
 export type ContentLink = { label: string; href: string; download?: string; external?: boolean; featured?: boolean };
@@ -42,7 +54,7 @@ export type PortfolioContent = {
 };
 export const content: Record<Section, PortfolioContent> = {
   WORK: {
-    subtitle: 'FAIQ—001 / Side B · Featured project', title: deenProject.title,
+    subtitle: 'FAIQ—001 / Featured projects', title: 'Selected work',
     paragraphs: ['A gamified smart mosque attendance and engagement system, built as a solo mobile project with Flutter, Dart and Firebase.'],
     tracks: ['Solo project', 'Complete', deenProject.stack],
     links: [
