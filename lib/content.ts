@@ -2,8 +2,15 @@ import type { Section } from './machine';
 
 export const sections: Section[] = ['WORK', 'ABOUT', 'SKILLS', 'JOURNEY', 'CONTACT'];
 export const repository = 'https://github.com/faiqfazli-2004/DeenStrive-Application';
-export const gameProject = {
+const deenSite = 'https://deenstrive.web.app/';
+export type FeaturedProject = {
+  title: string; label: string; path: string; repository: string; site?: string;
+  summary: string; stack: string; video: string; poster: string; captions: string;
+  demoLabel: string; duration: number;
+};
+export const gameProject: FeaturedProject = {
   title: 'Trust Me, Bro!',
+  label: 'FAIQ—001 / SIDE A · FULL-STACK GAME',
   path: '/work/trust-me-bro',
   repository: 'https://github.com/faiqfazli-2004/Trust-Me-Bro',
   summary: 'I built a live game show for my family. Each speaker gets three to five minutes to defend a ridiculous theory. Three judges score the talk while the audience votes on their phones.',
@@ -11,7 +18,21 @@ export const gameProject = {
   video: '/media/trust-me-bro.mp4',
   poster: '/media/trust-me-bro.webp',
   captions: '/media/trust-me-bro.vtt',
+  demoLabel: 'Gameplay demo', duration: 28,
 };
+export const deenProject: FeaturedProject = {
+  title: 'DeenStrive',
+  label: 'FAIQ—001 / SIDE B · MOBILE APP',
+  path: '/work/deenstrive',
+  repository, site: deenSite,
+  summary: 'I built DeenStrive for students at PSMZA. They can check in at the mosque with an NFC tag or GPS, track their prayer streaks and spend points on rewards.',
+  stack: 'Flutter / Dart / Firebase',
+  video: '/media/deenstrive.mp4',
+  poster: '/media/deenstrive.webp',
+  captions: '/media/deenstrive.vtt',
+  demoLabel: 'App walkthrough', duration: 28,
+};
+export const featuredProjects = [gameProject, deenProject];
 export const reviewedRevision = 'ca16309874bc89abcdc51505948cf518788668cd';
 export type ContentBlock = { title: string; label?: string; paragraphs?: string[]; items?: string[] };
 export type ContentLink = { label: string; href: string; download?: string; external?: boolean; featured?: boolean };
@@ -21,11 +42,11 @@ export type PortfolioContent = {
 };
 export const content: Record<Section, PortfolioContent> = {
   WORK: {
-    subtitle: 'FAIQ—001 / Side B · Featured project', title: 'DeenStrive',
+    subtitle: 'FAIQ—001 / Side B · Featured project', title: deenProject.title,
     paragraphs: ['A gamified smart mosque attendance and engagement system, built as a solo mobile project with Flutter, Dart and Firebase.'],
-    tracks: ['Solo project', 'Complete', 'Flutter / Dart / Firebase'],
+    tracks: ['Solo project', 'Complete', deenProject.stack],
     links: [
-      { label: 'Visit Live Project', href: 'https://deenstrive.web.app/', external: true, featured: true },
+      { label: 'Visit Live Project', href: deenSite, external: true, featured: true },
       { label: 'View mobile source on GitHub', href: repository },
     ],
     blocks: [

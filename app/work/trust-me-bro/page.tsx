@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import GameProject from '../../../components/GameProject';
+import ProjectFeature from '../../../components/ProjectFeature';
 import { gameProject as game } from '../../../lib/content';
 
 const title = 'Trust Me, Bro! — Faiq Fazli';
@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function TrustMeBroPage() {
-  return <main className="game-page">
-    <Link className="game-home" href="/">← FAIQ / THE VINYL ARCHIVE</Link>
-    <GameProject standalone />
-    <div className="game-notes">
+  return <main className="project-page">
+    <Link className="project-home" href="/">← FAIQ / THE VINYL ARCHIVE</Link>
+    <ProjectFeature project={game} standalone />
+    <div className="project-notes">
       <section>
         <h2>One TV, many phones</h2>
         <p>In this demo, the wheel picks Nova to prove there’s an alien in the family. The host previews slides, runs the clock and opens Q&amp;A from a phone while the audience watches the TV.</p>
